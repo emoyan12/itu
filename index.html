@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Viewer — @L_port8000 / @L_port1194 / @L_port8080</title>
+    <meta name="description" content="@L_port8000, @L_port1194, @L_port8080 の最新ポストをリアルタイムで表示するタイムラインビューア">
+    <meta property="og:title" content="Timeline Viewer">
+    <meta property="og:description" content="3アカウントの最新ポストをリアルタイムで表示">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <header class="sidebar" id="sidebar">
+            <nav class="nav-links">
+                <a href="#" class="nav-item logo" aria-label="Home">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="#" class="nav-item active" id="nav-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>ホーム</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>検索</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-notif">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>通知</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-msg">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>メッセージ</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-bookmark">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>ブックマーク</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-profile">
+                    <i class="fa-regular fa-user"></i>
+                    <span>プロフィール</span>
+                </a>
+                <button class="post-btn" id="post-btn">
+                    <span class="btn-text">ポストする</span>
+                    <i class="fa-solid fa-feather-pointed btn-icon"></i>
+                </button>
+            </nav>
+            <div class="user-profile" id="user-profile">
+                <div class="avatar">
+                    <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="User avatar">
+                </div>
+                <div class="user-info">
+                    <div class="name">ゲストユーザー</div>
+                    <div class="handle">@guest</div>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </header>
+
+        <!-- Main Timeline -->
+        <main class="timeline" id="timeline-main">
+            <div class="header" id="timeline-header">
+                <h1>ホーム</h1>
+                <div class="account-tabs" id="account-tabs">
+                    <button class="account-tab active" data-account="all">
+                        <span>すべて</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                    <button class="account-tab" data-account="L_port8000">
+                        <span>@L_port8000</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                    <button class="account-tab" data-account="L_port1194">
+                        <span>@L_port1194</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                    <button class="account-tab" data-account="L_port8080">
+                        <span>@L_port8080</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- New tweets banner -->
+            <div class="new-tweets-banner" id="new-tweets-banner" style="display: none;">
+                <span>新しいポストを表示</span>
+            </div>
+
+            <!-- Skeleton Loading -->
+            <div id="skeleton-container">
+                <div class="tweet skeleton-tweet">
+                    <div class="tweet-avatar"><div class="skeleton-avatar"></div></div>
+                    <div class="tweet-content">
+                        <div class="skeleton-line skeleton-name"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                        <div class="skeleton-line skeleton-text-3"></div>
+                    </div>
+                </div>
+                <div class="tweet skeleton-tweet">
+                    <div class="tweet-avatar"><div class="skeleton-avatar"></div></div>
+                    <div class="tweet-content">
+                        <div class="skeleton-line skeleton-name"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                    </div>
+                </div>
+                <div class="tweet skeleton-tweet">
+                    <div class="tweet-avatar"><div class="skeleton-avatar"></div></div>
+                    <div class="tweet-content">
+                        <div class="skeleton-line skeleton-name"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                        <div class="skeleton-line skeleton-text-3"></div>
+                        <div class="skeleton-block skeleton-media"></div>
+                    </div>
+                </div>
+                <div class="tweet skeleton-tweet">
+                    <div class="tweet-avatar"><div class="skeleton-avatar"></div></div>
+                    <div class="tweet-content">
+                        <div class="skeleton-line skeleton-name"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                    </div>
+                </div>
+                <div class="tweet skeleton-tweet">
+                    <div class="tweet-avatar"><div class="skeleton-avatar"></div></div>
+                    <div class="tweet-content">
+                        <div class="skeleton-line skeleton-name"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tweet Feed Container -->
+            <div id="feed" class="feed"></div>
+
+            <!-- Load more -->
+            <div id="load-more-container" style="display: none;">
+                <button class="load-more-btn" id="load-more-btn">
+                    <span>もっと読む</span>
+                </button>
+            </div>
+
+            <!-- Error Container -->
+            <div id="error-container" style="display: none;">
+                <div class="error-content">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <p class="error-title">読み込みに失敗しました</p>
+                    <p class="error-detail" id="error-detail"></p>
+                    <button class="retry-btn" id="retry-btn">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        再試行
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar" id="right-sidebar">
+            <div class="search-box" id="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="検索" id="search-input" aria-label="検索">
+            </div>
+
+            <!-- Account Info Card -->
+            <div class="info-card" id="info-card">
+                <h3>フォロー中のアカウント</h3>
+                <div class="account-item" id="account-L_port8000">
+                    <div class="account-avatar">
+                        <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="@L_port8000" id="avatar-L_port8000">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name" id="name-L_port8000">L_port8000</div>
+                        <div class="account-handle">@L_port8000</div>
+                    </div>
+                    <div class="follow-badge">フォロー中</div>
+                </div>
+                <div class="account-item" id="account-L_port1194">
+                    <div class="account-avatar">
+                        <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="@L_port1194" id="avatar-L_port1194">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name" id="name-L_port1194">L_port1194</div>
+                        <div class="account-handle">@L_port1194</div>
+                    </div>
+                    <div class="follow-badge">フォロー中</div>
+                </div>
+                <div class="account-item" id="account-L_port8080">
+                    <div class="account-avatar">
+                        <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="@L_port8080" id="avatar-L_port8080">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name" id="name-L_port8080">L_port8080</div>
+                        <div class="account-handle">@L_port8080</div>
+                    </div>
+                    <div class="follow-badge">フォロー中</div>
+                </div>
+            </div>
+
+            <div class="trends" id="trends-card">
+                <h3>いまどうしてる？</h3>
+                <div class="trend-item" id="trend-1">
+                    <div class="trend-category">トレンド</div>
+                    <div class="trend-name">#タイムラインビューア</div>
+                    <div class="trend-posts">1.2万 posts</div>
+                </div>
+                <div class="trend-item" id="trend-2">
+                    <div class="trend-category">テクノロジー · トレンド</div>
+                    <div class="trend-name">リアルタイム検索</div>
+                    <div class="trend-posts">5,432 posts</div>
+                </div>
+                <div class="trend-item" id="trend-3">
+                    <div class="trend-category">プログラミング</div>
+                    <div class="trend-name">JavaScript</div>
+                    <div class="trend-posts">24万 posts</div>
+                </div>
+                <a href="#" class="show-more" id="trends-show-more">さらに表示</a>
+            </div>
+
+            <footer class="sidebar-footer" id="sidebar-footer">
+                <p>Powered by Yahoo!リアルタイム検索</p>
+                <p class="copyright">&copy; 2026 Timeline Viewer</p>
+            </footer>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <a href="#" class="mobile-nav-item active" id="mobile-nav-home">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-nav-notif">
+            <i class="fa-regular fa-bell"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-nav-msg">
+            <i class="fa-regular fa-envelope"></i>
+        </a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
